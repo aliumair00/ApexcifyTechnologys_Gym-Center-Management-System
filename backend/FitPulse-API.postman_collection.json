@@ -1,0 +1,596 @@
+{
+    "info": {
+        "_postman_id": "fitpulse-api-collection",
+        "name": "FitPulse API",
+        "description": "Complete API collection for FitPulse Gym Management System",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "variable": [
+        {
+            "key": "baseUrl",
+            "value": "http://localhost:5000/api"
+        },
+        {
+            "key": "accessToken",
+            "value": ""
+        },
+        {
+            "key": "refreshToken",
+            "value": ""
+        }
+    ],
+    "item": [
+        {
+            "name": "Auth",
+            "item": [
+                {
+                    "name": "Signup",
+                    "request": {
+                        "method": "POST",
+                        "url": "{{baseUrl}}/auth/signup",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"name\": \"John Doe\",\n  \"email\": \"john@example.com\",\n  \"password\": \"password123\",\n  \"role\": \"member\"\n}"
+                        }
+                    }
+                },
+                {
+                    "name": "Login",
+                    "request": {
+                        "method": "POST",
+                        "url": "{{baseUrl}}/auth/login",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"email\": \"john@example.com\",\n  \"password\": \"password123\"\n}"
+                        }
+                    }
+                },
+                {
+                    "name": "Refresh Token",
+                    "request": {
+                        "method": "POST",
+                        "url": "{{baseUrl}}/auth/refresh-token",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"refreshToken\": \"{{refreshToken}}\"\n}"
+                        }
+                    }
+                },
+                {
+                    "name": "Forgot Password",
+                    "request": {
+                        "method": "POST",
+                        "url": "{{baseUrl}}/auth/forgot-password",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"email\": \"john@example.com\"\n}"
+                        }
+                    }
+                },
+                {
+                    "name": "Reset Password",
+                    "request": {
+                        "method": "POST",
+                        "url": "{{baseUrl}}/auth/reset-password",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"token\": \"reset_token_here\",\n  \"password\": \"newpassword123\"\n}"
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Users",
+            "item": [
+                {
+                    "name": "Get Profile",
+                    "request": {
+                        "method": "GET",
+                        "url": "{{baseUrl}}/users/profile",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{accessToken}}"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "name": "Update Profile",
+                    "request": {
+                        "method": "PUT",
+                        "url": "{{baseUrl}}/users/profile",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{accessToken}}"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"name\": \"John Updated\",\n  \"phone\": \"1234567890\"\n}"
+                        }
+                    }
+                },
+                {
+                    "name": "Get All Users (Admin)",
+                    "request": {
+                        "method": "GET",
+                        "url": "{{baseUrl}}/users",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{accessToken}}"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "name": "Create Member (Admin)",
+                    "request": {
+                        "method": "POST",
+                        "url": "{{baseUrl}}/users/members",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{accessToken}}"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"name\": \"New Member\",\n  \"email\": \"member@example.com\",\n  \"password\": \"password123\"\n}"
+                        }
+                    }
+                },
+                {
+                    "name": "Assign Trainer (Admin)",
+                    "request": {
+                        "method": "PUT",
+                        "url": "{{baseUrl}}/users/members/:memberId/assign-trainer",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{accessToken}}"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"trainerId\": \"trainer_id_here\"\n}"
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Trainers",
+            "item": [
+                {
+                    "name": "Create Trainer (Admin)",
+                    "request": {
+                        "method": "POST",
+                        "url": "{{baseUrl}}/trainers",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{accessToken}}"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"name\": \"Trainer Name\",\n  \"email\": \"trainer@example.com\",\n  \"password\": \"password123\",\n  \"phone\": \"1234567890\"\n}"
+                        }
+                    }
+                },
+                {
+                    "name": "Get All Trainers",
+                    "request": {
+                        "method": "GET",
+                        "url": "{{baseUrl}}/trainers",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{accessToken}}"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "name": "Get Trainer Members",
+                    "request": {
+                        "method": "GET",
+                        "url": "{{baseUrl}}/trainers/:id/members",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{accessToken}}"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Plans",
+            "item": [
+                {
+                    "name": "Create Workout Plan",
+                    "request": {
+                        "method": "POST",
+                        "url": "{{baseUrl}}/plans/workout",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{accessToken}}"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"name\": \"Beginner Strength\",\n  \"description\": \"4-week strength program\",\n  \"difficulty\": \"beginner\",\n  \"duration\": 4,\n  \"workoutDays\": [\n    {\n      \"day\": \"Monday\",\n      \"focus\": \"Upper Body\",\n      \"exercises\": [\n        {\"name\": \"Push-ups\", \"sets\": 3, \"reps\": 10}\n      ]\n    }\n  ]\n}"
+                        }
+                    }
+                },
+                {
+                    "name": "Get All Workout Plans",
+                    "request": {
+                        "method": "GET",
+                        "url": "{{baseUrl}}/plans/workout",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{accessToken}}"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "name": "Create Diet Plan",
+                    "request": {
+                        "method": "POST",
+                        "url": "{{baseUrl}}/plans/diet",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{accessToken}}"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"name\": \"Weight Loss Diet\",\n  \"goal\": \"weight_loss\",\n  \"dailyCalorieTarget\": 1800,\n  \"dietDays\": [\n    {\n      \"day\": \"Monday\",\n      \"totalCalories\": 1800,\n      \"meals\": [\n        {\"name\": \"Oatmeal\", \"type\": \"breakfast\", \"calories\": 350}\n      ]\n    }\n  ]\n}"
+                        }
+                    }
+                },
+                {
+                    "name": "Assign Plan",
+                    "request": {
+                        "method": "PUT",
+                        "url": "{{baseUrl}}/plans/assign",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{accessToken}}"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"planId\": \"plan_id_here\",\n  \"memberId\": \"member_id_here\",\n  \"type\": \"workout\"\n}"
+                        }
+                    }
+                },
+                {
+                    "name": "Get Member Plans",
+                    "request": {
+                        "method": "GET",
+                        "url": "{{baseUrl}}/plans/member/:memberId",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{accessToken}}"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Classes",
+            "item": [
+                {
+                    "name": "Create Class",
+                    "request": {
+                        "method": "POST",
+                        "url": "{{baseUrl}}/classes",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{accessToken}}"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"name\": \"Morning Yoga\",\n  \"description\": \"Relaxing yoga session\",\n  \"schedule\": {\n    \"dayOfWeek\": \"Monday\",\n    \"startTime\": \"09:00\",\n    \"endTime\": \"10:00\"\n  },\n  \"capacity\": 20,\n  \"category\": \"yoga\",\n  \"location\": \"Studio A\"\n}"
+                        }
+                    }
+                },
+                {
+                    "name": "Get All Classes",
+                    "request": {
+                        "method": "GET",
+                        "url": "{{baseUrl}}/classes",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{accessToken}}"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "name": "Book Class",
+                    "request": {
+                        "method": "POST",
+                        "url": "{{baseUrl}}/classes/book",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{accessToken}}"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"classId\": \"class_id_here\"\n}"
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Attendance",
+            "item": [
+                {
+                    "name": "Generate QR Code",
+                    "request": {
+                        "method": "GET",
+                        "url": "{{baseUrl}}/attendance/qr/:memberId",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{accessToken}}"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "name": "Mark Attendance",
+                    "request": {
+                        "method": "POST",
+                        "url": "{{baseUrl}}/attendance/mark",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{accessToken}}"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"memberId\": \"member_id_here\",\n  \"method\": \"qr_code\"\n}"
+                        }
+                    }
+                },
+                {
+                    "name": "Get Attendance History",
+                    "request": {
+                        "method": "GET",
+                        "url": "{{baseUrl}}/attendance/history/:memberId",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{accessToken}}"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "name": "Get Today's Attendance",
+                    "request": {
+                        "method": "GET",
+                        "url": "{{baseUrl}}/attendance/today",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{accessToken}}"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Payment",
+            "item": [
+                {
+                    "name": "Create Checkout",
+                    "request": {
+                        "method": "POST",
+                        "url": "{{baseUrl}}/payment/checkout",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{accessToken}}"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"plan\": \"pro\",\n  \"billingCycle\": \"monthly\"\n}"
+                        }
+                    }
+                },
+                {
+                    "name": "Get Payment History",
+                    "request": {
+                        "method": "GET",
+                        "url": "{{baseUrl}}/payment/history",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{accessToken}}"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Subscription",
+            "item": [
+                {
+                    "name": "Get Active Subscription",
+                    "request": {
+                        "method": "GET",
+                        "url": "{{baseUrl}}/subscription/active",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{accessToken}}"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "name": "Get Subscription History",
+                    "request": {
+                        "method": "GET",
+                        "url": "{{baseUrl}}/subscription/history/:memberId",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{accessToken}}"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Notifications",
+            "item": [
+                {
+                    "name": "Send Email",
+                    "request": {
+                        "method": "POST",
+                        "url": "{{baseUrl}}/notify/email",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{accessToken}}"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"to\": \"user@example.com\",\n  \"subject\": \"Test Email\",\n  \"message\": \"Hello from FitPulse!\"\n}"
+                        }
+                    }
+                },
+                {
+                    "name": "Send SMS",
+                    "request": {
+                        "method": "POST",
+                        "url": "{{baseUrl}}/notify/sms",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{accessToken}}"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"to\": \"+1234567890\",\n  \"message\": \"Hello from FitPulse!\"\n}"
+                        }
+                    }
+                }
+            ]
+        }
+    ]
+}
